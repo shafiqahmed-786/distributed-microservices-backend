@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+
+  service-registry:
+    build: ./service-registry
+    container_name: service-registry
+    ports:
+      - "8761:8761"
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - service-registry
+
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    depends_on:
+      - service-registry
+
+  product-service:
+    build: ./product-service
+    container_name: product-service
+    depends_on:
+      - service-registry
+      - redis
+
+  order-service:
+    build: ./order-service
+    container_name: order-service
+    depends_on:
+      - service-registry
+
+  inventory-service:
+    build: ./inventory-service
+    container_name: inventory-service
+    depends_on:
+      - service-registry
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    depends_on:
+      - service-registry
+
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"
